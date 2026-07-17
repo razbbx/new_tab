@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>New Tab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="clock-area">
+      <div class="clock" id="clock">00:00</div>
+      <div class="date" id="date">Monday, Jan 1</div>
+    </div>
+
+    <button class="settings-btn" id="settingsBtn" title="Settings">⚙</button>
+
+    <div class="settings-panel" id="settingsPanel">
+      <h4>Grid</h4>
+      <div class="settings-row">
+        <label>Cols</label>
+        <button class="adj-btn" id="colsDec">−</button>
+        <span class="val" id="colsVal">12</span>
+        <button class="adj-btn" id="colsInc">+</button>
+      </div>
+      <div class="settings-row">
+        <label>Rows</label>
+        <button class="adj-btn" id="rowsDec">−</button>
+        <span class="val" id="rowsVal">4</span>
+        <button class="adj-btn" id="rowsInc">+</button>
+      </div>
+
+      <h4>Appearance</h4>
+      <div class="settings-row">
+        <label>Font</label>
+        <button class="adj-btn" id="fontDec">−</button>
+        <span class="val" id="fontVal">1.0</span>
+        <button class="adj-btn" id="fontInc">+</button>
+      </div>
+      <div class="settings-row">
+        <label>Bold text</label>
+        <button class="toggle-btn" id="boldToggle">Off</button>
+      </div>
+      <div class="settings-row">
+        <label>High contrast</label>
+        <button class="toggle-btn" id="contrastToggle">Off</button>
+      </div>
+      <div class="settings-row">
+        <label>Icon</label>
+        <button class="adj-btn" id="iconDec">−</button>
+        <span class="val" id="iconVal">52</span>
+        <button class="adj-btn" id="iconInc">+</button>
+      </div>
+      <div class="settings-row">
+        <label>Col gap</label>
+        <button class="adj-btn" id="cgapDec">−</button>
+        <span class="val" id="cgapVal">0</span>
+        <button class="adj-btn" id="cgapInc">+</button>
+      </div>
+      <div class="settings-row">
+        <label>Row gap</label>
+        <button class="adj-btn" id="rgapDec">−</button>
+        <span class="val" id="rgapVal">4</span>
+        <button class="adj-btn" id="rgapInc">+</button>
+      </div>
+      <div class="settings-row">
+        <label>Inner gap</label>
+        <button class="adj-btn" id="padDec">−</button>
+        <span class="val" id="padVal">7</span>
+        <button class="adj-btn" id="padInc">+</button>
+      </div>
+      <div class="settings-row">
+        <label>Tile H</label>
+        <button class="adj-btn" id="thDec">−</button>
+        <span class="val" id="thVal">99</span>
+        <button class="adj-btn" id="thInc">+</button>
+      </div>
+
+      <h4>Background</h4>
+      <div class="bg-swatches" id="bgSwatches">
+        <span class="bg-swatch active" data-bg="#3b3b3f" style="background:#3b3b3f"></span>
+        <span class="bg-swatch" data-bg="#1a1a2e" style="background:#1a1a2e"></span>
+        <span class="bg-swatch" data-bg="#0d1117" style="background:#0d1117"></span>
+        <span class="bg-swatch" data-bg="#1e1e24" style="background:#1e1e24"></span>
+        <span class="bg-swatch" data-bg="#2d1b2e" style="background:#2d1b2e"></span>
+        <span class="bg-swatch" data-bg="#1c1c2a" style="background:#1c1c2a"></span>
+        <span class="bg-swatch" data-bg="#0f1a1c" style="background:#0f1a1c"></span>
+        <span class="bg-swatch" data-bg="#1a0f0f" style="background:#1a0f0f"></span>
+        <span class="bg-swatch" data-bg="#141a0f" style="background:#141a0f"></span>
+        <span class="bg-swatch" data-bg="#1a1410" style="background:#1a1410"></span>
+        <span class="bg-swatch" data-bg="#101a1a" style="background:#101a1a"></span>
+        <span class="bg-swatch" data-bg="#0d0d14" style="background:#0d0d14"></span>
+      </div>
+      <div class="settings-row" style="flex-wrap:wrap;gap:6px">
+        <input type="text" id="wallpaperUrl" placeholder="Wallpaper URL…" style="flex:1;min-width:120px;padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:11px;font-family:inherit;outline:none">
+        <button class="adj-btn" id="applyUrl" style="width:auto;padding:0 8px;font-size:11px">Set</button>
+      </div>
+      <div class="settings-row">
+        <button class="adj-btn" id="randomBg" style="width:auto;padding:0 10px;font-size:11px;flex:1">Random</button>
+        <label for="fileUpload" style="cursor:pointer;font-size:11px;color:var(--text-secondary);padding:6px 10px;border-radius:5px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);flex:1;text-align:center">Upload</label>
+        <input type="file" id="fileUpload" accept="image/*" style="display:none">
+        <button class="adj-btn" id="clearBg" style="width:auto;padding:0 8px;font-size:11px">✕</button>
+      </div>
+
+      <h4>Sync</h4>
+      <div class="settings-row">
+        <input type="password" id="syncPassphrase" placeholder="Cloudflare passphrase…" style="flex:1;padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:11px;font-family:inherit;outline:none">
+      </div>
+      <div class="settings-row" style="justify-content:space-between">
+        <span class="sync-status" id="syncStatus">⚪ No passphrase set</span>
+        <button class="adj-btn" id="syncPullBtn" style="width:auto;padding:0 8px;font-size:10px;background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.3);color:#93c5fd">Pull</button>
+        <button class="adj-btn" id="syncPushBtn" style="width:auto;padding:0 8px;font-size:10px;background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.3);color:#86efac">Push</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.06);margin:2px 0">
+      <div class="settings-row">
+        <button class="adj-btn" id="exportBtn" style="width:auto;padding:0 10px;font-size:11px;flex:1">Export</button>
+        <button class="adj-btn" id="importBtn" style="width:auto;padding:0 10px;font-size:11px;flex:1">Import</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.06);margin:2px 0">
+      <button class="btn-reset" id="resetBtn">↺ Clear all shortcuts</button>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay">
+      <input type="text" id="searchInput" placeholder="Search Google or type a URL…" autocomplete="off">
+    </div>
+
+    <div class="grid-area">
+      <div class="links" id="links"></div>
+      <div class="navdots" id="navdots"></div>
+    </div>
+    <div class="stats-bar" id="statsBar"></div>
+    <div class="wallpaper-credit" id="wallpaperCredit"></div>
+    <button class="wp-reload-btn" id="wpReloadBtn" title="Random wallpaper">🔄</button>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

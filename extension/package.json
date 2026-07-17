@@ -1,0 +1,14 @@
+{
+  "name": "newtab-sync",
+  "version": "2.0.0",
+  "description": "Custom new tab page with Cloudflare-synced shortcuts",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.1.5"
+  }
+}

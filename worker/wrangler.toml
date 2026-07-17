@@ -1,0 +1,15 @@
+name = "newtab-sync"
+main = "worker.js"
+compatibility_date = "2025-07-17"
+
+# KV namespace — create it first:
+#   wrangler kv:namespace create "NEWTAB_SYNC"
+# Then paste the IDs here
+[[kv_namespaces]]
+binding = "NEWTAB_SYNC"
+id = "ce850989340a46c68804507af2e8c322"
+
+# Set your passphrase secret:
+#   wrangler secret put SYNC_PASSPHRASE
+
+
